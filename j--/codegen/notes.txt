@@ -1,0 +1,86 @@
+1. For each problem, state its goal in your own words and describe your approach to solve the 
+problem along with any issues you encountered and if/how you managed to solve those issues.
+
+[ Problem 1 (Operators)]
+
+Goal: The goal of this problem was to implement type checking and JVM code generation for
+ operators like -=, *=, /=, %=, !=, >=, <, ||, ++, and --.
+
+Approach: This was pretty straightforward as I just had to implement the analyze() and 
+codegen() methods for the new operators in their respective classes. I modified 
+JAssignment.java to handle compound assignments by generating instructions like ISUB 
+and IMUL, added branching logic for relational operators in JComparisonExpression.java, 
+and implemented increment/decrement logic in JUnaryExpression.java using IINC. 
+
+[Problem 2 (Long and Double Basic Types)]
+
+Goal: The goal of this problem was to add support for long and double basic types so that
+ the compiler can generate correct JVM code for operations involving these types.
+
+Approach: This required modifying multiple files to handle the new types. I implemented 
+analyze() and codegen() in JLiteralLong and JLiteralDouble, and updated JBinaryExpression, 
+JUnaryExpression, and JAssignment to use the correct JVM instructions like LADD and DMUL. 
+I also updated JVariable and JArrayExpression to handle the 2-slot stack requirement for 
+longs and doubles.
+
+[Problem 3 (For Statement)]
+
+Goal: The goal of this problem was to implement the semantics and code generation for the 
+for statement so that it behaves like a standard Java for loop.
+
+Approach: This was straightforward. I implemented analyze() in JForStatement to create a 
+new LocalContext and analyze the init, condition, update, and body. For codegen(), I used 
+labels and branching instructions to control the flow, making sure the update happens after 
+the body and the condition is checked before each iteration. 
+
+[Problem 4 (Break Statement)]
+
+Goal: The goal of this problem was to implement the break statement so that loops and 
+switch statements can be exited early.
+
+Approach: I added hasBreak and breakLabel instance variables to each control-flow statement 
+(for, while, do, and switch). During analysis, each control-flow statement pushes itself onto 
+the JMember.enclosingStatement stack and pops when done. In JBreakStatement, I set the 
+enclosing statement's hasBreak to true during analysis, and during codegen I generated a GOTO 
+instruction to the enclosing statement's breakLabel. The main challenge was making the fields 
+package-private so JBreakStatement could access them.
+
+[Problem 5 (Continue Statement)]
+
+Goal: The goal of this problem was to implement the continue statement so that loops can skip 
+to the next iteration.
+
+Approach: This was similar to the break statement. I added hasContinue and continueLabel 
+variables to loop statements (for, while, and do). During codegen, each loop statement sets 
+continueLabel to the appropriate location - for while loops it's the test, for do loops it's 
+before the condition check, and for for loops it's before the update. In JContinueStatement, 
+I set hasContinue to true during analysis and generated a GOTO to the continueLabel during 
+codegen. 
+
+[Problem 6 (Switch Statement)]
+
+Goal: The goal of this problem was to implement the switch statement with proper code generation 
+that chooses between TABLESWITCH and LOOKUPSWITCH based on space and time costs.
+
+Approach: I analyzed the condition and case labels to ensure they are integers, and created a 
+LocalContext for analyzing the statements. For codegen, I collected all case values and labels, 
+calculated hi, lo, and nLabels, then used the provided heuristic to decide between TABLESWITCH 
+and LOOKUPSWITCH. I generated the appropriate instruction with the right parameters and added 
+labels for each case group. The tricky part was handling the default case properly when it 
+doesn't exist, which I fixed by using the end label.
+
+2. Did you receive any help? List the sources along with a short description of the help received.
+
+Source                               Help Received
+------                               -------------
+Professor Swami slides               Used code from the Lecture slides for some of the problems
+Discussion file                      followed the instructions and examples provided
+
+3. List any other comments here. Feel free to provide any feedback on how much you learned from
+doing the assignment, and whether you enjoyed doing it.
+
+I learned a lot from this assignment as it gave me hands-on experience with JVM bytecode 
+generation and helped me understand how high-level language constructs like loops and 
+switches are translated to low-level instructions. I particularly enjoyed implementing 
+the switch statement stuff that chooses between TABLESWITCH and LOOKUPSWITCH based 
+on cost calculations.

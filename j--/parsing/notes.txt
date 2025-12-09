@@ -1,0 +1,87 @@
+1. For each problem, state its goal in your own words and describe your 
+approach to solve the problem along with any issues you encountered and if/how 
+you managed to solve those issues.
+
+[Problem 1 (Operators)]
+
+Goal: The goal of this problem was to add support for several new operators like 
+-=, *=, /=, etc to the j-- language parser so that it can understand and parse 
+these operations correctly.
+
+Approach: This was pretty straight forward. I had to modify different methods in 
+the Parser.java file to handle each type of operator. For assignment operators 
+I added them to the assignmentExpression() method. It was a similar
+process for comparison operators as well. The || operator needed a new 
+conditionalOrExpression() method, and the ++ and -- operators went into 
+unaryExpression() and postfixExpression() methods. I just followed the 
+existing pattern in the code and added the new cases where needed.
+
+[Problem 2 (Long and Double Basic Types)]
+
+Goal: The goal of this problem was to add support for long and double basic types 
+to the j-- language, including their literals, so that variables can be declared 
+as long or double and use their respective literal values.
+
+Approach: This was also pretty simple. I had to modify four methods in Parser.java:
+basicType() to recognize the required tokens, literal() to handle the required tokens, 
+seeBasicType() to include the required types in type checking, and seeReferenceType()
+to support the new array types. I just added the new cases following the same pattern 
+as the existing int and char types.
+
+[Problem 3 (For Statement)]
+
+Goal: The goal of this problem was to add support for for loops to the j-- 
+language, including the initialization, condition, update, and body parts, similar 
+to how for loops work in Java.
+
+Approach: This one required a little but more work but still manageable. I had to 
+add two new methods: forInit() to parse the initialization part, and forUpdate() 
+to parse the update part. Then I modified the statement() method to handle the FOR token 
+and parse the complete for loop structure. The tricky part was making sure the 
+forInit() method didn't consume the semicolon when parsing variable declarations, 
+since thats handled by the for statement parsing itself.
+
+[Problem 4 (Break Statement)]
+
+Goal: The goal of this problem was to add support for break statements to the 
+j-- language so that loops can be exited early when needed.
+
+Approach: I just added a new case in the statement() method to handle the 
+BREAK token followed by a semicolon. It creates a JBreakStatement AST node. 
+Nothing complicated here.
+
+[Problem 5 (Continue Statement)]
+
+Goal: The goal of this problem was to add support for continue statements to the 
+j-- language so that loops can skip to the next iteration when needed.
+
+Approach: This was also pretty straightforward as the pervious problem. I added 
+another case in the statement() method to handle the CONTINUE token followed by a 
+semicolon. It creates a JContinueStatement AST node. 
+
+[Problem 6 (Switch Statement)]
+
+Goal: The goal of this problem was to add support for switch statements to the j--
+ language, including case labels, default labels, and the ability to group 
+ multiple statements under each case.
+
+Approach: This was the most complex problem. I had to add two new methods: 
+switchBlockStatementGroup() and switchLabel(). I also had to modify the 
+statement() method to handle the SWITCH token and parse the complete switch 
+structure. The difficult part was understanding how switch statement groups 
+work - you can have multiple case labels followed by a block of statements, 
+and the parser needs to keep reading statements until it hits another case, 
+default, or the closing brace. I also had to fix a small issue where I 
+initially used DEFLT instead of DEFAULT for the token name.
+
+2. Did you receive any help? List the sources along with a short description 
+of the help received.
+
+Source                               Help Received
+------                               -------------
+Discussion file                      followed the instructions and examples provided
+existing code in Parser.java         used the existing structure as a guide
+AST reference files                  used the .ast files to understand the expected output structure
+
+3. List any other comments here. Feel free to provide any feedback on how much 
+you learned from doing the assignment, and whether you enjoyed doing it.

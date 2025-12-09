@@ -1,0 +1,144 @@
+1. For each problem, state its goal in your own words and describe your 
+approach to solve the problem along with any issues you encountered and if/how 
+you managed to solve those issues.
+
+[Problem 1 (Multiline Comment)]
+
+Goal: Add support for multiline comment, where all the text from the ASCII characters 
+/* to the ASCII characters */ is ignored.
+
+Approach: All i had to do was edit the JavaCC grammar in j--.jj file and 
+add multiline comment SKIP rules using lexical states (BEGIN/IN/END).
+
+[Problem 2 (Reserved Words)]
+
+Goal: Add support for the following reserved words - break, case, continue, default, do, 
+double, for, long, switch to the j-- langauge.
+
+Approach: I just added the reserved words in the reseved words section of the JavaCC grammar 
+file by using the same format as the reserved key words already present there. Everything 
+worked fine afterwords.
+
+[Problem 3 (Operators: Scanner)]
+
+Goal: Add support for the following operators: / % ? : -= *= /= %= != >= < || to the j-- language.
+
+Approach: My approach was similar to the last problem as I just had to find the operators section
+in the j--.jj file and add the required operators using the same format as was present for other 
+operators there. 
+
+[Problem 4 (Literals)]
+
+Goal: Add support for long and double literals in the j-- language.
+
+Approach: I edited the JavaCC grammar j--.jj file to add token rules for INT_LITERAL, 
+LONG_LITERAL and DOUBLE_LITERAL covering the four specified forms. I also
+added helper productions (#DIGITS, #EXPONENT, #SUFFIX, #ESC) and placed them where JavaCC
+can reference them.
+
+[Problem 5 (Operators: Parser)]
+
+Goal: Add support for operators /, %, -=, *=, /=, %=, !=, >=, <, ||, + (unary), pre --, 
+and post ++ to the j-- language parser.
+
+Approach: I modified the JavaCC grammar file j--.jj to include proper parsing rules for the
+operators. First, I updated multiplicativeExpression() to handle / and % operators. Then, I 
+modified assignmentExpression() to support compound assignments (-=, *=, /=, %=). For relational
+operators, I enhanced equalityExpression() and relationalExpression() to handle != and >=/<
+respectively. I added conditionalOrExpression() for ||, and updated unary/postfix expression
+rules to handle unary +, pre -- and post ++.
+
+[Problem 6 (Long and Double Basic Types)]
+
+Goal: Add support for the long and double basic types so that the parser recognizes
+them as basic types and constructs JLiteralLong and JLiteralDouble AST nodes for 
+long and double literals respectively.
+
+Approach: I updated the JavaCC grammar j--.jj file in two places. First, I extended the
+basicType() production to accept <LONG> and <DOUBLE> tokens and map them to Type.LONG
+and Type.DOUBLE. Second, I extended the literal() production to recognize <LONG_LITERAL> 
+and <DOUBLE_LITERAL> and create JLiteralLong and JLiteralDouble nodes using the token 
+image and line number.
+
+
+[Problem 7 (Conditional Expression)]
+
+Goal: Add support for the conditional expression e ? e1 : e2 and build an AST using 
+JConditionalExpression for the j-- language.
+
+Approach: I added a conditionalExpression() production in j--.jj file that parses 
+conditionalOrExpression followed by an optional ? expression : conditionalExpression.
+The method returns a JConditionalExpression node when the ? is present. I also modified 
+assignmentExpression() to call conditionalExpression() as required so conditional 
+expressions are correctly parsed at the right precedence level.
+
+[Problem 8 (Do Statement)]
+
+Goal: Add support for the do statement: do statement while (expr); and return an AST 
+node of type JDoStatement for the j-- language.
+
+Approach: I updated the statement() production in j--.jj file to accept a DO case. When <DO>
+is seen, the parser now parses the inner statement, expects <WHILE> and a parExpression,
+then a terminating <SEMI>, constructing a JDoStatement with the body and condition.
+
+[Problem 9 (For Statement)]
+
+Goal: Add support for for statement with initialization, condition and update parts, 
+using JForStatement for AST representation in j-- language.
+
+Approach: I added two helper methods in j--.jj file: forInit() to parse either a variable
+declaration or a list of statement expressions separated by commas, and forUpdate() to parse
+a list of comma-separated statement expressions. Then I modified statement() production to
+parse for (init; condition; update) statement syntax and construct a JForStatement AST node
+with all these components.
+
+[Problem 10 (Break Statement)]
+
+Goal: Add support for break statement that terminates execution of its enclosing loop or
+switch statement, using JBreakStatement for AST representation.
+
+Approach: I modified statement() production in j--.jj file to recognize the <BREAK> token
+followed by a semicolon and construct a JBreakStatement node with the current line number.
+Note: While running the frontend tests I discovered that for-loops with no update produced an
+empty "Update" JSON field; I fixed this by changing `JForStatement.toJSON` to only emit the
+`Init`/`Update` entries when their lists are non-empty, matching the reference AST format.
+
+[Problem 11 (Continue Statement)]
+
+Goal: Add support for continue statement that skips the remaining statements in the current 
+iteration of a loop and continues with the next iteration, using JContinueStatement for AST 
+representation.
+
+Approach: I modified the statement() production in j--.jj file to recognize the <CONTINUE> 
+token followed by a semicolon and construct a JContinueStatement node with the current line 
+number. This was implemented similarly to the break statement, making it straightforward to add.
+
+[Problem 12 (Switch Statement)]
+
+Goal: Add support for switch statement that allows multi-way branching based on the value of 
+an expression, using JSwitchStatement for AST representation along with SwitchStatementGroup 
+for organizing case labels and their associated statements.
+
+Approach: I implemented this by adding two helper methods in j--.jj file: switchLabel() to 
+parse individual case/default labels with their colons, and switchBlockStatementGroup() to 
+parse groups of labels followed by their block statements. Then I modified statement() to 
+parse the full switch syntax: switch (expression) { switchBlockStatementGroups }. The key 
+challenge was using proper JavaCC syntax instead of Java-style loops, and correctly handling 
+the DEFAULTKW token name instead of DEFAULT.
+
+2. Did you receive any help? List the sources along with a short description 
+of the help received.
+
+Source                               Help Received
+------                               -------------
+Class slides                        better understanding of hw
+Discussion documents                 followed instructions to solve hw
+writeup file                          better understanding of hw
+
+
+3. List any other comments here. Feel free to provide any feedback on how much 
+you learned from doing the assignment, and whether you enjoyed doing it.
+
+Assignment was longer than the previous ones. Difficuty level was about the same despite the 
+increased length. I enjoyed doing it, althought I would perfer a shorter assignment next time.
+

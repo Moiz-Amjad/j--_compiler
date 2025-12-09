@@ -1,0 +1,3 @@
+# Exclude PDF files in the main directory only
+/*.pdf
+/*/sh

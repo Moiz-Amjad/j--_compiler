@@ -1,0 +1,44 @@
+1. For each problem, state its goal in your own words and describe your approach to solve the 
+problem along with any issues you encountered and if/how you managed to solve those issues.
+
+[Problem 1 (Understanding j--)]
+
+Goal: The goal of this problem was to create a program that takes 3 command-line inputs and run then in a loop, printing some outputs if a condition matches at each loop iteration.
+
+Approach: It was pretty simple, just had to follow the instrucions in the discussion document and convert psuedocode to java code
+
+[Problem 2 (Understanding the JVM)]
+
+Goal: The goal of this problem was to create a program that works the exact same way as the problem 1 program but instead of using java, it wants us to use the CLEmitter interface to write JVM program code.
+
+Approach: I found the code from the slides and used the discussion to help me figure out the missing pieces. Most of it was pretty straight forward.
+
+[Problem 3 (Arithmetic Operators)]
+
+Goal: Add Addition, Division and Remainder operator functionality to j-- so that the compiler can understand it and give proper output for the operations.
+
+Approach: I looked at the code already present for the subtract operation and used the instrucitons from the Discussion to write the code for the rest operations. I did the same thing with the code in Tokeninfo, Parser, Scanner and JBinaryExpression files.
+
+[Problem 4 (Conditional Expression)]
+
+Goal: Add Conditional Expression operator functionality to j-- so that the compiler can understand it and give proper output for the operation.
+
+Approach: My approach was almost the same as for problem 3. Added the operators in Tokeninfo, added the cases for the operators in Scanner, added the private function and other modifications to an assignment expression in Parser, and followed the remaining instructions from the Discussion for the changes in JConditionalExpression file.
+
+[Problem 5 (Do Statement)]
+
+Goal: Add Do Statement operator functionality to j-- so that the compiler can understand it and give proper output for the operation. This functionality if like do an operation until a condition is reached, kind of line do-while.
+
+Approach: My approach was almost the same as for problem 3. Added the Do operator in Tokeninfo and add the token into the reserved table in Scanner.I modifed Parser by adding an else if block for do statement, and followed the remaining instructions from the Discussion for the changes in JDoStatement file.
+
+2. Did you receive any help? List the sources along with a short description of the help received.
+
+Source                               Help Received
+------                               -------------
+Yazeed Ghoban                     I was getting and error code and he helped me debug it by pointing out I had forgotten to add the Parser and Scaner changes
+Professor Swami slides              Used code from the Lecture slides for some of the problems
+
+3. List any other comments here. Feel free to provide any feedback on how much you learned from
+doing the assignment, and whether you enjoyed doing it.
+
+This assignment feels kind of similar to Higher Level Languages (cs450) class as we made out own language using racket and added plus, minus, etc funcitonality as well. Some of the things here are similar to that just with a different language (j--).

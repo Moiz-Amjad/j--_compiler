@@ -1,0 +1,46 @@
+1. For each problem, state its goal in your own words and describe your approach to solve the 
+problem along with any issues you encountered and if/how you managed to solve those issues.
+
+[Problem 1 (Multiline Comment)]
+
+Goal: The goal of this problem was to add support for multiline comment, where all the text from the ASCII characters /* to
+the ASCII characters */ is ignored similar to Java
+
+Approach: I got confused in the beginning as to where the changes needed to be made as I was looking in the Scanner.class file which was not letting me edit it.
+I soon realized that I was in the wrong directory and needed to make changes in the src/jminusminus/Scanner.java file. The changes mainly involved using a loop 
+to check if there is a * after a / which meant it was a comment and just ignore those character until a */ was encountered.
+
+[Problem 2 (Reserved Words)]
+
+Goal: The goal of this problem was just to add support for certain reserved keywords like break, case, etc which required adding them in TokenKind class and Scanner.java as well
+
+Approach: It was a simple problem, I followed the same coding style for keywords in the TokenKind class in TokenInfo.java file to add support for the 8 required keywords and added
+those same keywords in the Scanner.java file as well using the provided code for existing keywords in the Scanner function.
+
+[Problem 3 (Operators)]
+
+Goal: The goal of this problem was similar to that of problem 2 but instead of keywords, no we had to add 8 mathematical and logical operations by adding them in TokenKind and in 
+TokenInfo in Scanner.java. For some it involved checking if the next character after a = is a a certain character and them perform appropriate actions while for < and ||, their 
+case had to be added from sractch instead of modifying existing operators.
+
+Approach: It was also a simple problem similar to problem 2. I just added the required logical and mathematical operators in the TokenKind class using format of previously written keywords/operators and then 
+modified/added new cases in the TokenInfo function in Scanner.java class. Most of them involved checking for a certain character after another certain character in encountered, then we return the new 
+TokenInfo with the new images of the operators.
+
+[Problem 4 (Literals)]
+
+Goal: The goal of this problem was to add support for double and long literals while also differentiating between plain integer literals, long literals, and multiple forms of double literals.
+
+Approach: I updated the logic in getNextToken() to handle digits and the dot (.) together. The code checks if a number has a decimal point, exponent, or suffix like ‘L’ or ‘D’ to decide 
+whether it’s an int, long, or double. If it only has digits, it’s an int; if it ends with ‘L’, it’s a long; and if it has a dot or exponent, it’s a double. I also updated the TokenInfo file
+to add support for the above mentioned types as well.
+
+2. Did you receive any help? List the sources along with a short description of the help received.
+
+Source                               Help Received
+------                               -------------
+Discussion file.                    Followed instructions to solved problems
+
+3. List any other comments here. Feel free to provide any feedback on how much you learned from
+doing the assignment, and whether you enjoyed doing it.
+Fairly straight forward homework which I like about it.
